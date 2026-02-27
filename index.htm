@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King &amp; Cardinal Bakery</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF7ED',
+            cocoa: '#7C2D12',
+            gold: '#F59E0B',
+            bark: '#1C1917',
+          },
+          fontFamily: {
+            heading: ['"Playfair Display"', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft-xl': '0 25px 60px -35px rgba(0,0,0,0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-cream text-bark font-body antialiased">
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-amber-100">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold/10 text-gold">
+          <!-- Cart icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386a.75.75 0 0 1 .736.598l.383 1.916M7.5 14.25h10.44a1.5 1.5 0 0 0 1.47-1.18l1.35-6.3A.75.75 0 0 0 20.04 6H4.755M7.5 14.25 6 18.75M7.5 14.25l1.5 4.5M6 18.75h3m7.5 0h-3m0 0 1.5-4.5" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="font-heading text-lg tracking-tight text-bark">Your Cart</h2>
+          <p class="text-xs text-bark/60">Freshly baked, just for you</p>
+        </div>
+      </div>
+      <button id="close-cart" class="text-bark/60 hover:text-bark transition">
+        <span class="sr-only">Close cart</span>
+        ✕
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Cart items injected by JS -->
+    </div>
+
+    <div class="border-t border-amber-100 px-6 py-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-bark/80">Subtotal</span>
+        <span id="cart-subtotal" class="text-lg font-semibold text-bark">₹0</span>
+      </div>
+      <p class="text-xs text-bark/60">Taxes and delivery are calculated during confirmation.</p>
+      <button id="checkout-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-cocoa text-cream py-2.5 text-sm font-medium shadow-lg shadow-cocoa/30 hover:bg-cocoa/90 active:scale-95 transition">
+        <span>Checkout via WhatsApp</span>
+        <!-- WhatsApp icon -->
+        <svg class="w-4 h-4" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M16.01 5.002A9.953 9.953 0 0 0 6 15.01a9.86 9.86 0 0 0 1.51 5.23L6 27l6.89-1.48a9.9 9.9 0 0 0 3.11.49h.01A9.953 9.953 0 0 0 26 15.01 9.953 9.953 0 0 0 16.01 5.002zm5.82 14.24c-.24.67-1.21 1.28-1.69 1.36-.43.08-.97.11-1.57-.1-.36-.12-.82-.26-1.41-.51-2.48-1.08-4.09-3.6-4.21-3.77-.12-.16-1.01-1.34-1.01-2.56s.64-1.81.87-2.06c.24-.26.52-.32.7-.32h.5c.16 0 .38-.06.6.46.24.58.82 2.01.9 2.16.07.16.12.34.02.55-.09.2-.14.33-.28.51-.14.16-.3.37-.43.5-.14.16-.29.33-.13.64.16.32.7 1.16 1.51 1.88 1.04.93 1.9 1.22 2.23 1.36.33.14.52.12.72-.08.2-.2.83-.97 1.05-1.31.22-.34.44-.28.74-.16.3.12 1.9.9 2.22 1.06.33.16.55.24.63.38.08.16.08.92-.16 1.58z"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 border-b border-amber-100 bg-cream/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4">
+      <nav class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+            <span class="text-sm font-heading tracking-[0.15em]">KC</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-heading text-sm md:text-base tracking-[0.18em] uppercase text-bark">King &amp; Cardinal</span>
+            <span class="text-[11px] text-bark/60 tracking-wide uppercase">Artisanal Bakery</span>
+          </div>
+        </a>
+
+        <button id="mobile-nav-toggle" class="md:hidden p-2 rounded-full border border-amber-100 text-bark/80 hover:bg-cream/80">
+          <span class="sr-only">Toggle navigation</span>
+          ☰
+        </button>
+
+        <div id="nav-links" class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#home" data-scroll class="text-bark/70 hover:text-bark transition">Home</a>
+          <a href="#menu" data-scroll class="text-bark/70 hover:text-bark transition">Menu</a>
+          <a href="#gallery" data-scroll class="text-bark/70 hover:text-bark transition">Gallery</a>
+          <a href="#about" data-scroll class="text-bark/70 hover:text-bark transition">About</a>
+          <a href="#contact" data-scroll class="text-bark/70 hover:text-bark transition">Contact</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+          <button id="open-cart-desktop" class="relative inline-flex items-center justify-center rounded-full border border-amber-100 px-3 py-1.5 text-xs font-medium text-bark/80 hover:bg-cream/70 transition">
+            <span class="mr-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386a.75.75 0 0 1 .736.598l.383 1.916M7.5 14.25h10.44a1.5 1.5 0 0 0 1.47-1.18l1.35-6.3A.75.75 0 0 0 20.04 6H4.755M7.5 14.25 6 18.75M7.5 14.25l1.5 4.5M6 18.75h3m7.5 0h-3m0 0 1.5-4.5" />
+              </svg>
+            </span>
+            <span>Cart</span>
+            <span id="cart-count" class="ml-2 inline-flex items-center justify-center rounded-full bg-gold text-cream text-[10px] font-semibold w-5 h-5">0</span>
+          </button>
+          <a href="#menu" id="order-now-nav" class="inline-flex items-center justify-center rounded-full bg-cocoa text-cream px-4 py-1.5 text-xs font-semibold tracking-wide uppercase shadow-md shadow-cocoa/40 hover:bg-cocoa/90 active:scale-95 transition">
+            Order Now
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile nav -->
+      <div id="mobile-nav" class="md:hidden hidden border-t border-amber-100 pb-3">
+        <div class="flex flex-col gap-2 pt-3 text-sm">
+          <a href="#home" data-scroll class="py-1 text-bark/80">Home</a>
+          <a href="#menu" data-scroll class="py-1 text-bark/80">Menu</a>
+          <a href="#gallery" data-scroll class="py-1 text-bark/80">Gallery</a>
+          <a href="#about" data-scroll class="py-1 text-bark/80">About</a>
+          <a href="#contact" data-scroll class="py-1 text-bark/80">Contact</a>
+          <div class="flex items-center justify-between pt-2">
+            <button id="open-cart-mobile" class="relative inline-flex items-center justify-center rounded-full border border-amber-100 px-3 py-1.5 text-xs font-medium text-bark/80">
+              <span class="mr-2">Cart</span>
+              <span id="cart-count-mobile" class="inline-flex items-center justify-center rounded-full bg-gold text-cream text-[10px] font-semibold w-5 h-5">0</span>
+            </button>
+            <a href="#menu" class="inline-flex items-center justify-center rounded-full bg-cocoa text-cream px-3 py-1.5 text-xs font-semibold tracking-wide uppercase shadow-md shadow-cocoa/40">
+              Order Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80" alt="Freshly baked artisanal bread and pastries" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-cream via-cream/90 to-cream/10"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 lg:py-32">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6 js-fade">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-gold/20 px-3 py-1 text-[11px] font-medium tracking-[0.18em] uppercase text-gold shadow-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold animate-pulse"></span>
+            Freshly baked every morning
+          </p>
+          <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-bark leading-tight">
+            Freshly Baked.
+            <span class="text-gold">Royal Taste.</span>
+          </h1>
+          <p class="text-sm md:text-base text-bark/75 max-w-xl">
+            Experience handcrafted bakery delights made with passion, premium ingredients, and a touch of royal indulgence. From elegant cakes to flaky croissants, every bite is crafted to perfection.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="hero-order-btn" class="inline-flex items-center justify-center rounded-full bg-cocoa text-cream px-5 py-2.5 text-xs md:text-sm font-semibold tracking-wide uppercase shadow-lg shadow-cocoa/40 hover:bg-cocoa/90 active:scale-95 transition">
+              Order Now
+            </button>
+            <a href="#gallery" data-scroll class="inline-flex items-center justify-center rounded-full bg-white/80 text-bark px-5 py-2.5 text-xs md:text-sm font-medium border border-amber-100 hover:bg-cream/80 active:scale-95 transition">
+              View Gallery
+            </a>
+          </div>
+          <div class="flex items-center gap-6 pt-2 text-xs text-bark/70">
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-6 w-6 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs">★</span>
+              <span>Premium ingredients only</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-6 w-6 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs">⏱</span>
+              <span>Same-day celebrations</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="js-fade">
+          <div class="relative max-w-md mx-auto">
+            <div class="absolute -top-8 -left-6 h-24 w-24 rounded-full bg-gold/10 blur-2xl"></div>
+            <div class="absolute -bottom-10 -right-8 h-28 w-28 rounded-full bg-cocoa/10 blur-2xl"></div>
+
+            <div class="bg-white/80 backdrop-blur rounded-3xl shadow-soft-xl border border-white/60 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=900&q=80" alt="Decorated cake from King & Cardinal Bakery" class="w-full h-56 object-cover" />
+              <div class="p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-heading text-lg text-bark">Signature Celebration Cakes</h3>
+                  <span class="inline-flex items-center rounded-full bg-gold/15 text-gold text-[11px] font-semibold px-2 py-1 uppercase tracking-[0.15em]">Best Seller</span>
+                </div>
+                <p class="text-xs text-bark/70">
+                  Custom-designed cakes for birthdays, anniversaries, and royal-worthy milestones. Crafted with delicate flavours and elegant finishes.
+                </p>
+                <div class="flex items-center justify-between pt-1">
+                  <div class="flex items-center gap-4 text-[11px] text-bark/70">
+                    <span>✨ Eggless options</span>
+                    <span>🎂 Custom designs</span>
+                  </div>
+                  <button class="text-xs font-medium text-cocoa underline decoration-gold/50 decoration-2 underline-offset-4" id="hero-scroll-menu">
+                    Explore Menu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu / Featured Items -->
+  <section id="menu" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Signature Menu</p>
+          <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Elevated classics, crafted daily</h2>
+          <p class="text-sm text-bark/70 mt-2 max-w-xl">
+            Handpicked favourites from our royal collection. Each piece is baked in small batches for exceptional flavour and freshness.
+          </p>
+        </div>
+        <div class="text-xs text-bark/60">
+          <p>Pre-order for same-day celebrations • Custom designs available</p>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Product cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-16 md:py-20 bg-white/70 border-y border-amber-100/60">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Gallery</p>
+          <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">A feast for the eyes</h2>
+          <p class="text-sm text-bark/70 mt-2 max-w-xl">
+            Take a peek into our oven-fresh creations – from dainty cupcakes to grand centrepiece cakes.
+          </p>
+        </div>
+        <p class="text-xs text-bark/60">Hover to savour every detail.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4 js-fade">
+        <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50">
+          <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80" alt="Artisan bread" class="w-full h-44 md:h-52 object-cover transform group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50 md:row-span-2">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Assorted cupcakes" class="w-full h-44 md:h-full object-cover transform group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50">
+          <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=900&q=80" alt="Elegant cake" class="w-full h-44 md:h-52 object-cover transform group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" alt="Croissants and pastries" class="w-full h-44 md:h-52 object-cover transform group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50">
+          <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=900&q=80" alt="Birthday cake" class="w-full h-44 md:h-52 object-cover transform group-hover:scale-110 transition duration-700" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="js-fade order-2 md:order-1">
+          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Our Story</p>
+          <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Crafted with passion, baked with heart</h2>
+          <p class="text-sm text-bark/75 mt-4 leading-relaxed">
+            King &amp; Cardinal Bakery is dedicated to crafting premium baked goods with the finest ingredients.
+            Every creation is made with passion, precision, and a commitment to excellence. From our signature
+            cakes to buttery viennoiseries, we combine time-honoured techniques with modern flavours to create
+            moments worth celebrating.
+          </p>
+          <p class="text-sm text-bark/75 mt-3 leading-relaxed">
+            Whether it's an intimate gathering or a grand celebration, our team works closely with you to design
+            desserts that reflect your story – elegantly presented, perfectly balanced, and irresistibly delicious.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4 text-xs text-bark/70">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-6 w-6 rounded-full bg-gold/10 flex items-center justify-center text-gold text-sm">✓</span>
+              Custom-designed celebration cakes
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-6 w-6 rounded-full bg-gold/10 flex items-center justify-center text-gold text-sm">✓</span>
+              Eggless &amp; premium ingredients
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="h-6 w-6 rounded-full bg-gold/10 flex items-center justify-center text-gold text-sm">✓</span>
+              Corporate &amp; bulk orders
+            </span>
+          </div>
+        </div>
+        <div class="js-fade order-1 md:order-2">
+          <div class="relative max-w-md mx-auto">
+            <div class="absolute -top-6 -left-6 h-24 w-24 rounded-3xl border border-gold/40"></div>
+            <div class="absolute -bottom-8 -right-6 h-24 w-24 rounded-full bg-gold/10 blur-2xl"></div>
+            <div class="relative rounded-3xl overflow-hidden shadow-soft-xl border border-white/70 bg-white/80 backdrop-blur">
+              <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=80" alt="Baker decorating cake" class="w-full h-64 object-cover" />
+              <div class="p-4 flex items-center justify-between text-xs text-bark/70">
+                <div>
+                  <p class="font-medium text-bark">Hand-decorated, every day.</p>
+                  <p>Small batch. Big flavour.</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">Since</p>
+                  <p class="font-heading text-lg -mt-1 text-bark">2018</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Map -->
+  <section id="contact" class="py-16 md:py-20 bg-white/80 border-t border-amber-100/70">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Visit Us</p>
+          <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Find your next favourite bite</h2>
+        </div>
+        <a href="https://maps.app.goo.gl/R7Sv77H3hzNKh9JL9" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-cocoa underline decoration-gold/60 underline-offset-4">
+          Open in Google Maps
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-8 items-start">
+        <div class="js-fade space-y-4">
+          <h3 class="font-heading text-lg text-bark">King &amp; Cardinal Bakery</h3>
+          <p class="text-sm text-bark/75">
+            123, Royal Crescent Lane,<br />
+            Gourmet District, Your City, India
+          </p>
+          <div class="space-y-2 text-sm text-bark/80">
+            <p><span class="font-medium">Phone:</span> +91-98XXXXXX00</p>
+            <p><span class="font-medium">WhatsApp:</span> +91-98XXXXXX00</p>
+            <p><span class="font-medium">Email:</span> hello@kingcardinalbakery.com</p>
+          </div>
+          <div class="space-y-1 text-xs text-bark/70">
+            <p><span class="font-semibold">Timings:</span> Mon – Sun, 9:00 AM – 10:00 PM</p>
+            <p>Same-day cake orders accepted until 6:00 PM (subject to availability).</p>
+          </div>
+        </div>
+        <div class="js-fade rounded-2xl overflow-hidden shadow-md border border-amber-100 bg-cream/60">
+          <iframe
+            title="King &amp; Cardinal Bakery Location"
+            class="w-full h-64 md:h-72"
+            style="border:0;"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=King%20%26%20Cardinal%20Bakery&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    id="floating-whatsapp"
+    href="#"
+    class="fixed bottom-6 right-6 z-40 group"
+  >
+    <span class="absolute inset-0 -z-10 rounded-full bg-green-500/40 blur-lg opacity-70 group-hover:opacity-100 transition animate-pulse"></span>
+    <div class="relative h-14 w-14 rounded-full bg-green-500 flex items-center justify-center shadow-lg shadow-green-500/40 hover:scale-105 active:scale-95 transition">
+      <svg class="w-7 h-7 text-white" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M16.01 5.002A9.953 9.953 0 0 0 6 15.01a9.86 9.86 0 0 0 1.51 5.23L6 27l6.89-1.48a9.9 9.9 0 0 0 3.11.49h.01A9.953 9.953 0 0 0 26 15.01 9.953 9.953 0 0 0 16.01 5.002zm5.82 14.24c-.24.67-1.21 1.28-1.69 1.36-.43.08-.97.11-1.57-.1-.36-.12-.82-.26-1.41-.51-2.48-1.08-4.09-3.6-4.21-3.77-.12-.16-1.01-1.34-1.01-2.56s.64-1.81.87-2.06c.24-.26.52-.32.7-.32h.5c.16 0 .38-.06.6.46.24.58.82 2.01.9 2.16.07.16.12.34.02.55-.09.2-.14.33-.28.51-.14.16-.3.37-.43.5-.14.16-.29.33-.13.64.16.32.7 1.16 1.51 1.88 1.04.93 1.9 1.22 2.23 1.36.33.14.52.12.72-.08.2-.2.83-.97 1.05-1.31.22-.34.44-.28.74-.16.3.12 1.9.9 2.22 1.06.33.16.55.24.63.38.08.16.08.92-.16 1.58z"/>
+      </svg>
+    </div>
+  </a>
+
+  <!-- Footer -->
+  <footer class="pt-10 pb-6 border-t border-amber-100 bg-cream">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 pb-6 js-fade">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+              <span class="text-sm font-heading tracking-[0.15em]">KC</span>
+            </div>
+            <div class="flex flex-col leading-tight">
+              <span class="font-heading text-sm tracking-[0.18em] uppercase text-bark">King &amp; Cardinal</span>
+              <span class="text-[11px] text-bark/60 tracking-wide uppercase">Artisanal Bakery</span>
+            </div>
+          </div>
+          <p class="text-xs text-bark/70 max-w-md">
+            Premium, handcrafted bakes for moments that matter. Cakes, pastries, and breads designed to make every celebration feel royal.
+          </p>
+        </div>
+        <div class="space-y-2 text-xs">
+          <p class="font-semibold text-bark">Quick Links</p>
+          <div class="flex flex-col space-y-1 text-bark/70">
+            <a href="#menu" data-scroll class="hover:text-bark">Our Menu</a>
+            <a href="#gallery" data-scroll class="hover:text-bark">Gallery</a>
+            <a href="#about" data-scroll class="hover:text-bark">About Us</a>
+            <a href="#contact" data-scroll class="hover:text-bark">Visit &amp; Contact</a>
+          </div>
+        </div>
+        <div class="space-y-2 text-xs">
+          <p class="font-semibold text-bark">Contact</p>
+          <p class="text-bark/70">
+            +91-98XXXXXX00<br />
+            hello@kingcardinalbakery.com
+          </p>
+          <p class="font-semibold text-bark mt-3">Address</p>
+          <p class="text-bark/70">
+            123, Royal Crescent Lane,<br />
+            Gourmet District, Your City, India
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-amber-100/70 pt-3 flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-bark/60">
+        <p>© <span id="year"></span> King &amp; Cardinal Bakery. All rights reserved.</p>
+        <p>Crafted with ♥ for unforgettable celebrations.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
