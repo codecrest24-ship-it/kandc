@@ -63,16 +63,35 @@
       </button>
     </div>
 
-    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
-      <!-- Cart items injected by JS -->
+    <!-- Scrollable Breakdown Section Inside Cart -->
+    <div class="flex-1 overflow-y-auto px-6 py-4 flex flex-col justify-between">
+      <div id="cart-items" class="space-y-4">
+        <!-- Cart items dynamically injected by JS -->
+      </div>
+      
+      <!-- Fee Breakdown Summary Block Inside Drawer -->
+      <div id="cart-summary-breakdown" class="mt-6 pt-4 border-t border-dashed border-amber-200 text-xs space-y-1.5 text-bark/70 hidden">
+        <div class="flex justify-between">
+          <span>Items Subtotal:</span>
+          <span id="summary-subtotal">₹0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Platform Fee:</span>
+          <span>₹20.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span>GST (18%):</span>
+          <span id="summary-gst">₹0.00</span>
+        </div>
+      </div>
     </div>
 
     <div class="border-t border-amber-100 px-6 py-4 space-y-3">
       <div class="flex items-center justify-between">
-        <span class="text-sm font-medium text-bark/80">Subtotal</span>
+        <span class="text-sm font-medium text-bark/80">Estimated Total</span>
         <span id="cart-subtotal" class="text-lg font-semibold text-bark">₹0</span>
       </div>
-      <p class="text-xs text-bark/60">Taxes and delivery are calculated during confirmation.</p>
+      <p class="text-xs text-bark/60">Final platform fee and GST are included above.</p>
       <button id="checkout-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-cocoa text-cream py-2.5 text-sm font-medium shadow-lg shadow-cocoa/30 hover:bg-cocoa/90 active:scale-95 transition">
         <span>Checkout via WhatsApp</span>
         <!-- WhatsApp icon -->
@@ -103,11 +122,11 @@
         </button>
 
         <div id="nav-links" class="hidden md:flex items-center gap-8 text-sm">
-          <a href="#home" data-scroll class="text-bark/70 hover:text-bark transition">Home</a>
-          <a href="#menu" data-scroll class="text-bark/70 hover:text-bark transition">Menu</a>
-          <a href="#gallery" data-scroll class="text-bark/70 hover:text-bark transition">Gallery</a>
-          <a href="#about" data-scroll class="text-bark/70 hover:text-bark transition">About</a>
-          <a href="#contact" data-scroll class="text-bark/70 hover:text-bark transition">Contact</a>
+          <a href="#home" class="text-bark/70 hover:text-bark transition">Home</a>
+          <a href="#menu" class="text-bark/70 hover:text-bark transition">Menu</a>
+          <a href="#gallery" class="text-bark/70 hover:text-bark transition">Gallery</a>
+          <a href="#about" class="text-bark/70 hover:text-bark transition">About</a>
+          <a href="#contact" class="text-bark/70 hover:text-bark transition">Contact</a>
         </div>
 
         <div class="hidden md:flex items-center gap-4">
@@ -129,11 +148,11 @@
       <!-- Mobile nav -->
       <div id="mobile-nav" class="md:hidden hidden border-t border-amber-100 pb-3">
         <div class="flex flex-col gap-2 pt-3 text-sm">
-          <a href="#home" data-scroll class="py-1 text-bark/80">Home</a>
-          <a href="#menu" data-scroll class="py-1 text-bark/80">Menu</a>
-          <a href="#gallery" data-scroll class="py-1 text-bark/80">Gallery</a>
-          <a href="#about" data-scroll class="py-1 text-bark/80">About</a>
-          <a href="#contact" data-scroll class="py-1 text-bark/80">Contact</a>
+          <a href="#home" class="py-1 text-bark/80">Home</a>
+          <a href="#menu" class="py-1 text-bark/80">Menu</a>
+          <a href="#gallery" class="py-1 text-bark/80">Gallery</a>
+          <a href="#about" class="py-1 text-bark/80">About</a>
+          <a href="#contact" class="py-1 text-bark/80">Contact</a>
           <div class="flex items-center justify-between pt-2">
             <button id="open-cart-mobile" class="relative inline-flex items-center justify-center rounded-full border border-amber-100 px-3 py-1.5 text-xs font-medium text-bark/80">
               <span class="mr-2">Cart</span>
@@ -157,23 +176,23 @@
 
     <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 lg:py-32">
       <div class="grid md:grid-cols-2 gap-10 items-center">
-        <div class="space-y-6 js-fade">
+        <div class="space-y-6">
           <p class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-gold/20 px-3 py-1 text-[11px] font-medium tracking-[0.18em] uppercase text-gold shadow-sm">
             <span class="h-1.5 w-1.5 rounded-full bg-gold animate-pulse"></span>
             Freshly baked every morning
           </p>
           <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-bark leading-tight">
-            Freshly Baked.
+            Freshly Baked. <br />
             <span class="text-gold">Royal Taste.</span>
           </h1>
           <p class="text-sm md:text-base text-bark/75 max-w-xl">
             Experience handcrafted bakery delights made with passion, premium ingredients, and a touch of royal indulgence. From elegant cakes to flaky croissants, every bite is crafted to perfection.
           </p>
           <div class="flex flex-wrap gap-3">
-            <button id="hero-order-btn" class="inline-flex items-center justify-center rounded-full bg-cocoa text-cream px-5 py-2.5 text-xs md:text-sm font-semibold tracking-wide uppercase shadow-lg shadow-cocoa/40 hover:bg-cocoa/90 active:scale-95 transition">
+            <a href="#menu" class="inline-flex items-center justify-center rounded-full bg-cocoa text-cream px-5 py-2.5 text-xs md:text-sm font-semibold tracking-wide uppercase shadow-lg shadow-cocoa/40 hover:bg-cocoa/90 active:scale-95 transition">
               Order Now
-            </button>
-            <a href="#gallery" data-scroll class="inline-flex items-center justify-center rounded-full bg-white/80 text-bark px-5 py-2.5 text-xs md:text-sm font-medium border border-amber-100 hover:bg-cream/80 active:scale-95 transition">
+            </a>
+            <a href="#gallery" class="inline-flex items-center justify-center rounded-full bg-white/80 text-bark px-5 py-2.5 text-xs md:text-sm font-medium border border-amber-100 hover:bg-cream/80 active:scale-95 transition">
               View Gallery
             </a>
           </div>
@@ -189,7 +208,7 @@
           </div>
         </div>
 
-        <div class="js-fade">
+        <div>
           <div class="relative max-w-md mx-auto">
             <div class="absolute -top-8 -left-6 h-24 w-24 rounded-full bg-gold/10 blur-2xl"></div>
             <div class="absolute -bottom-10 -right-8 h-28 w-28 rounded-full bg-cocoa/10 blur-2xl"></div>
@@ -209,9 +228,9 @@
                     <span>✨ Eggless options</span>
                     <span>🎂 Custom designs</span>
                   </div>
-                  <button class="text-xs font-medium text-cocoa underline decoration-gold/50 decoration-2 underline-offset-4" id="hero-scroll-menu">
+                  <a href="#menu" class="text-xs font-medium text-cocoa underline decoration-gold/50 decoration-2 underline-offset-4">
                     Explore Menu
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -224,7 +243,7 @@
   <!-- Menu / Featured Items -->
   <section id="menu" class="py-16 md:py-20">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Signature Menu</p>
           <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Elevated classics, crafted daily</h2>
@@ -238,7 +257,7 @@
       </div>
 
       <div id="menu-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Product cards injected by JS -->
+        <!-- Product cards dynamically injected by JS -->
       </div>
     </div>
   </section>
@@ -246,7 +265,7 @@
   <!-- Gallery -->
   <section id="gallery" class="py-16 md:py-20 bg-white/70 border-y border-amber-100/60">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Gallery</p>
           <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">A feast for the eyes</h2>
@@ -257,7 +276,7 @@
         <p class="text-xs text-bark/60">Hover to savour every detail.</p>
       </div>
 
-      <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4 js-fade">
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
         <div class="group relative overflow-hidden rounded-2xl shadow-md bg-cream/50">
           <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80" alt="Artisan bread" class="w-full h-44 md:h-52 object-cover transform group-hover:scale-110 transition duration-700" />
         </div>
@@ -281,18 +300,14 @@
   <section id="about" class="py-16 md:py-20">
     <div class="max-w-6xl mx-auto px-4">
       <div class="grid md:grid-cols-2 gap-10 items-center">
-        <div class="js-fade order-2 md:order-1">
+        <div class="order-2 md:order-1">
           <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Our Story</p>
           <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Crafted with passion, baked with heart</h2>
           <p class="text-sm text-bark/75 mt-4 leading-relaxed">
-            King &amp; Cardinal Bakery is dedicated to crafting premium baked goods with the finest ingredients.
-            Every creation is made with passion, precision, and a commitment to excellence. From our signature
-            cakes to buttery viennoiseries, we combine time-honoured techniques with modern flavours to create
-            moments worth celebrating.
+            King &amp; Cardinal Bakery is dedicated to crafting premium baked goods with the finest ingredients. Every creation is made with passion, precision, and a commitment to excellence. From our signature cakes to buttery viennoiseries, we combine time-honoured techniques with modern flavours to create moments worth celebrating.
           </p>
           <p class="text-sm text-bark/75 mt-3 leading-relaxed">
-            Whether it's an intimate gathering or a grand celebration, our team works closely with you to design
-            desserts that reflect your story – elegantly presented, perfectly balanced, and irresistibly delicious.
+            Whether it's an intimate gathering or a grand celebration, our team works closely with you to design desserts that reflect your story – elegantly presented, perfectly balanced, and irresistibly delicious.
           </p>
           <div class="mt-4 flex flex-wrap gap-4 text-xs text-bark/70">
             <span class="inline-flex items-center gap-2">
@@ -309,7 +324,7 @@
             </span>
           </div>
         </div>
-        <div class="js-fade order-1 md:order-2">
+        <div class="order-1 md:order-2">
           <div class="relative max-w-md mx-auto">
             <div class="absolute -top-6 -left-6 h-24 w-24 rounded-3xl border border-gold/40"></div>
             <div class="absolute -bottom-8 -right-6 h-24 w-24 rounded-full bg-gold/10 blur-2xl"></div>
@@ -335,7 +350,7 @@
   <!-- Contact / Map -->
   <section id="contact" class="py-16 md:py-20 bg-white/80 border-t border-amber-100/70">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 js-fade">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gold">Visit Us</p>
           <h2 class="font-heading text-2xl md:text-3xl mt-1 text-bark">Find your next favourite bite</h2>
@@ -347,15 +362,15 @@
       </div>
 
       <div class="mt-8 grid md:grid-cols-2 gap-8 items-start">
-        <div class="js-fade space-y-4">
+        <div class="space-y-4">
           <h3 class="font-heading text-lg text-bark">King &amp; Cardinal Bakery</h3>
           <p class="text-sm text-bark/75">
             123, Royal Crescent Lane,<br />
             Gourmet District, Your City, India
           </p>
           <div class="space-y-2 text-sm text-bark/80">
-            <p><span class="font-medium">Phone:</span> +91-98XXXXXX00</p>
-            <p><span class="font-medium">WhatsApp:</span> +91-98XXXXXX00</p>
+            <p><span class="font-medium">Phone:</span> +91-9494138941</p>
+            <p><span class="font-medium">WhatsApp:</span> +91-9494138941</p>
             <p><span class="font-medium">Email:</span> hello@kingcardinalbakery.com</p>
           </div>
           <div class="space-y-1 text-xs text-bark/70">
@@ -363,7 +378,7 @@
             <p>Same-day cake orders accepted until 6:00 PM (subject to availability).</p>
           </div>
         </div>
-        <div class="js-fade rounded-2xl overflow-hidden shadow-md border border-amber-100 bg-cream/60">
+        <div class="rounded-2xl overflow-hidden shadow-md border border-amber-100 bg-cream/60">
           <iframe
             title="King &amp; Cardinal Bakery Location"
             class="w-full h-64 md:h-72"
@@ -381,7 +396,8 @@
   <!-- Floating WhatsApp Button -->
   <a
     id="floating-whatsapp"
-    href="#"
+    href="https://wa.me/919494138941"
+    target="_blank"
     class="fixed bottom-6 right-6 z-40 group"
   >
     <span class="absolute inset-0 -z-10 rounded-full bg-green-500/40 blur-lg opacity-70 group-hover:opacity-100 transition animate-pulse"></span>
@@ -395,7 +411,7 @@
   <!-- Footer -->
   <footer class="pt-10 pb-6 border-t border-amber-100 bg-cream">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="grid md:grid-cols-4 gap-8 pb-6 js-fade">
+      <div class="grid md:grid-cols-4 gap-8 pb-6">
         <div class="md:col-span-2 space-y-3">
           <div class="flex items-center gap-2">
             <div class="h-8 w-8 rounded-full bg-gold/20 flex items-center justify-center text-gold">
@@ -413,16 +429,16 @@
         <div class="space-y-2 text-xs">
           <p class="font-semibold text-bark">Quick Links</p>
           <div class="flex flex-col space-y-1 text-bark/70">
-            <a href="#menu" data-scroll class="hover:text-bark">Our Menu</a>
-            <a href="#gallery" data-scroll class="hover:text-bark">Gallery</a>
-            <a href="#about" data-scroll class="hover:text-bark">About Us</a>
-            <a href="#contact" data-scroll class="hover:text-bark">Visit &amp; Contact</a>
+            <a href="#menu" class="hover:text-bark">Our Menu</a>
+            <a href="#gallery" class="hover:text-bark">Gallery</a>
+            <a href="#about" class="hover:text-bark">About Us</a>
+            <a href="#contact" class="hover:text-bark">Visit &amp; Contact</a>
           </div>
         </div>
         <div class="space-y-2 text-xs">
           <p class="font-semibold text-bark">Contact</p>
           <p class="text-bark/70">
-            +91-98XXXXXX00<br />
+            +91-9494138941<br />
             hello@kingcardinalbakery.com
           </p>
           <p class="font-semibold text-bark mt-3">Address</p>
@@ -439,6 +455,190 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Complete Javascript logic handling menu rendering & calculations -->
+  <script>
+    // 1. Production Product Data Configuration
+    const PRODUCTS = [
+      { id: 1, name: 'Royal Velvet Dream Cake', price: 850, desc: 'Decadent layers of velvet base with cloud-like vanilla cream frosting.', img: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=500&q=80' },
+      { id: 2, name: 'Golden Croissant Bunch', price: 180, desc: 'Pure buttery flake-infused puff pastry baked beautifully golden brown.', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80' },
+      { id: 3, name: 'Artisanal Sourdough', price: 220, desc: 'Slow fermented naturally leavened, offering crunch crust and airy crumb.', img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=500&q=80' },
+      { id: 4, name: 'Elegance Berry Cupcakes', price: 340, desc: 'Set of 4 soft vanilla-sponge cupcakes topped with sweet raspberry whip.', img: 'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    // Reactive Cart Global State Engine
+    let cart = [];
+
+    // DOM Target Elements Mapping
+    const menuGrid = document.getElementById('menu-grid');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartSubtotalElement = document.getElementById('cart-subtotal');
+    const summaryBreakdown = document.getElementById('cart-summary-breakdown');
+    const summarySubtotal = document.getElementById('summary-subtotal');
+    const summaryGst = document.getElementById('summary-gst');
+    
+    const countDesktop = document.getElementById('cart-count');
+    const countMobile = document.getElementById('cart-count-mobile');
+
+    // Automatically assign footer current year assignment
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // 2. Initialization & Card Rendering Engine
+    function initMenu() {
+      if(!menuGrid) return;
+      menuGrid.innerHTML = PRODUCTS.map(prod => `
+        <div class="bg-white/80 backdrop-blur rounded-3xl shadow-md border border-amber-100/50 overflow-hidden group hover:shadow-xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative overflow-hidden h-48 bg-cream">
+              <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-heading text-base text-bark group-hover:text-cocoa transition">${prod.name}</h3>
+                <span class="font-semibold text-cocoa whitespace-nowrap">₹${prod.price}</span>
+              </div>
+              <p class="text-xs text-bark/70 line-clamp-2">${prod.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-1">
+            <button onclick="addToCart(${prod.id})" class="w-full inline-flex items-center justify-center rounded-full bg-cream hover:bg-cocoa text-cocoa hover:text-cream border border-cocoa/30 py-2 text-xs font-semibold tracking-wider uppercase active:scale-95 transition duration-200">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 3. UI Toggle Drawer Framework Actions
+    function toggleCart(show) {
+      if (show) {
+        cartDrawer.classList.remove('translate-x-full');
+        cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        cartDrawer.classList.add('translate-x-full');
+        cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    // Dynamic Binding Registration for Interactive Controls
+    document.getElementById('open-cart-desktop')?.addEventListener('click', () => toggleCart(true));
+    document.getElementById('open-cart-mobile')?.addEventListener('click', () => toggleCart(true));
+    document.getElementById('close-cart')?.addEventListener('click', () => toggleCart(false));
+    cartOverlay?.addEventListener('click', () => toggleCart(false));
+    document.getElementById('mobile-nav-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+
+    // 4. Cart Logic & Numerical Calculations Engine
+    window.addToCart = function(productId) {
+      const match = PRODUCTS.find(p => p.id === productId);
+      if (!match) return;
+
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...match, quantity: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    };
+
+    window.alterQuantity = function(productId, delta) {
+      const targetItem = cart.find(item => item.id === productId);
+      if (!targetItem) return;
+
+      targetItem.quantity += delta;
+      if (targetItem.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+      }
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const itemsSubtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      
+      if(countDesktop) countDesktop.innerText = totalCount;
+      if(countMobile) countMobile.innerText = totalCount;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-12 text-bark/40 space-y-2">
+            <p class="text-3xl">🥮</p>
+            <p class="text-xs">Your cart is empty. Add fresh items from our menu!</p>
+          </div>
+        `;
+        cartSubtotalElement.innerText = "₹0";
+        summaryBreakdown.classList.add('hidden');
+        return;
+      }
+
+      // Generate items markup inside the drawer
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-4 py-2 border-b border-amber-100/40">
+          <div class="flex-1">
+            <h4 class="text-xs font-medium text-bark">${item.name}</h4>
+            <p class="text-[11px] text-bark/60">₹${item.price} × ${item.quantity}</p>
+          </div>
+          <div class="flex items-center gap-2 border border-amber-200 rounded-full px-2 py-1 bg-white">
+            <button onclick="alterQuantity(${item.id}, -1)" class="text-xs text-bark/60 hover:text-cocoa px-1 font-bold">-</button>
+            <span class="text-xs font-semibold px-1 text-bark">${item.quantity}</span>
+            <button onclick="alterQuantity(${item.id}, 1)" class="text-xs text-bark/60 hover:text-cocoa px-1 font-bold">+</button>
+          </div>
+          <span class="text-xs font-semibold text-bark w-16 text-right">₹${item.price * item.quantity}</span>
+        </div>
+      `).join('');
+
+      // Math Calculations with Fees and GST
+      const PLATFORM_FEE = 20;
+      const gstAmount = itemsSubtotal * 0.18;
+      const finalGrandTotal = itemsSubtotal + PLATFORM_FEE + gstAmount;
+
+      summarySubtotal.innerText = `₹${itemsSubtotal.toFixed(2)}`;
+      summaryGst.innerText = `₹${gstAmount.toFixed(2)}`;
+      cartSubtotalElement.innerText = `₹${Math.round(finalGrandTotal)}`;
+      summaryBreakdown.classList.remove('hidden');
+    }
+
+    // 5. WhatsApp Checkout Messaging Construction Handler
+    document.getElementById('checkout-btn')?.addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert("Please add at least one treat to your cart before checking out!");
+        return;
+      }
+
+      const PLATFORM_FEE = 20;
+      const itemsSubtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      const gstAmount = itemsSubtotal * 0.18;
+      const finalGrandTotal = itemsSubtotal + PLATFORM_FEE + gstAmount;
+
+      let message = `👑 *NEW ORDER - KING & CARDINAL BAKERY* 👑\n`;
+      message += `--------------------------------------\n\n`;
+      
+      cart.forEach((item, index) => {
+        message += `*${index + 1}. ${item.name}*\n`;
+        message += `   Qty: ${item.quantity}  |  Price: ₹${item.price * item.quantity}\n`;
+      });
+
+      message += `\n--------------------------------------\n`;
+      message += `🛒 *Items Subtotal:* ₹${itemsSubtotal.toFixed(2)}\n`;
+      message += `⚙️ *Platform Fee:* ₹${PLATFORM_FEE.toFixed(2)}\n`;
+      message += `📊 *GST (18%):* ₹${gstAmount.toFixed(2)}\n`;
+      message += `👉 *Total Payable Amount:* *₹${Math.round(finalGrandTotal)}*\n`;
+      message += `--------------------------------------\n\n`;
+      message += `✨ _Please confirm availability and delivery slot details._`;
+
+      const targetPhone = "9494138941";
+      const encodedMsg = encodeURIComponent(message);
+      const waURL = `https://wa.me/${targetPhone}?text=${encodedMsg}`;
+      
+      window.open(waURL, '_blank');
+    });
+
+    // Execute card building function upon initial load sequence
+    initMenu();
+  </script>
 </body>
 </html>
